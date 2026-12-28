@@ -5,6 +5,8 @@
 /* Static, because the drawings and useWindowAnimation.ts read these names directly. */
 @theme static {
   --font-sans: "Familjen Grotesk", sans-serif;
+  /* Only for the writing in the notebook. */
+  --font-hand: "Patrick Hand", "Familjen Grotesk", cursive;
 
   /* From here up the objects lie around the name. Below it, two by two. */
   --breakpoint-desk: 821px;
