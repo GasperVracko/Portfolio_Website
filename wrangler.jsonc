@@ -1,0 +1,6 @@
+{
+  // Cloudflare reads this file when it puts the site online. The name has to match the one in its dashboard.
+  "name": "portfolio-website",
+  "compatibility_date": "2026-12-28",
+  "assets": { "directory": "./dist" }
+}
