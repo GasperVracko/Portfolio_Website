@@ -9,10 +9,6 @@ import { things, type Thing } from './desk'
 const { t } = useLanguage()
 const open = shallowRef<{ thing: Thing; item: DeskItem } | null>(null)
 
-function onOpen(thing: Thing, item: DeskItem) {
-  if (thing.window) open.value = { thing, item }
-}
-
 async function onClosed() {
   const item = open.value?.item
   open.value = null
@@ -60,7 +56,7 @@ async function onClosed() {
           :body="thing.body"
           :lifted="open?.thing === thing"
           :class="thing.place"
-          @open="onOpen(thing, $event)"
+          @open="open = { thing, item: $event }"
         >
           <component :is="thing.drawing" :class="thing.drawingClass" />
         </DeskObject>

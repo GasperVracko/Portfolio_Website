@@ -39,14 +39,7 @@ const links = computed(() => [
         <p class="mt-2 text-paper-ink-soft">{{ text('learned') }}</p>
       </div>
       <p class="mt-4 flex flex-none gap-6 font-semibold" :class="halfWidth ? 'wide:mt-[18px]' : 'wide:mt-[9px]'">
-        <a
-          v-for="{ label, url } in links"
-          :key="label"
-          :href="url || undefined"
-          class="underline decoration-1 underline-offset-5"
-        >
-          {{ label }}
-        </a>
+        <a v-for="{ label, url } in links" :key="label" :href="url || undefined" class="underline">{{ label }}</a>
       </p>
     </div>
   </article>

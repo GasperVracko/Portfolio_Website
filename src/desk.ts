@@ -5,6 +5,7 @@ import BubbleDrawing from './components/drawings/BubbleDrawing.vue'
 import FolderDrawing from './components/drawings/FolderDrawing.vue'
 import NotebookDrawing from './components/drawings/NotebookDrawing.vue'
 import PhoneDrawing from './components/drawings/PhoneDrawing.vue'
+import ContactWindow from './components/windows/ContactWindow.vue'
 import ProjectsWindow from './components/windows/ProjectsWindow.vue'
 import SkillsWindow from './components/windows/SkillsWindow.vue'
 import WorkWindow from './components/windows/WorkWindow.vue'
@@ -19,7 +20,7 @@ export interface Thing {
   /** Its place on a wide screen. The vh part keeps the objects apart in low browser windows. */
   place: string
   /** What it turns into. */
-  window?: Component
+  window: Component
 }
 
 export const things: Thing[] = [
@@ -54,5 +55,6 @@ export const things: Thing[] = [
     body: bubbleBody,
     tilt: -4,
     place: 'desk:right-[16%] desk:bottom-[6%] desk:w-[min(17%,30vh)]',
+    window: ContactWindow,
   },
 ]
