@@ -7,6 +7,7 @@ import type { DeskItem } from '../DeskObject.vue'
 import { bubbleBody } from '../drawings/bodies'
 import BubbleDrawing from '../drawings/BubbleDrawing.vue'
 import CloseButton from './CloseButton.vue'
+import CopyButton from './CopyButton.vue'
 import DeskWindow from './DeskWindow.vue'
 
 defineProps<{ item: DeskItem }>()
@@ -18,14 +19,17 @@ interface Message {
   text: string
   /** Only the answers have one. The questions come from the visitor. */
   link?: { label: string; url: string }
+  canCopy?: boolean
+  /** A file from the company itself. Their rules: only as a link to your own page, in black or white, never changed. */
+  logo?: string
 }
 
 const messages = computed<Message[]>(() => [
   { text: t('contact.askReach') },
-  { text: t('contact.sayEmail'), link: { label: t('contact.email'), url: t('contact.emailLink') } },
+  { text: t('contact.sayEmail'), link: { label: t('contact.email'), url: t('contact.emailLink') }, canCopy: true },
+  { text: t('contact.sayLinkedin'), link: { label: t('contact.linkedin'), url: t('contact.linkedinLink') }, logo: '/logos/linkedin.png' },
   { text: t('contact.askCode') },
-  { text: t('contact.sayGithub'), link: { label: t('contact.github'), url: t('contact.githubLink') } },
-  { text: t('contact.sayLinkedin'), link: { label: t('contact.linkedin'), url: t('contact.linkedinLink') } },
+  { text: t('contact.sayGithub'), link: { label: t('contact.github'), url: t('contact.githubLink') }, logo: '/logos/github.svg' },
 ])
 
 /** The tail of the open window, in pixels. It hangs below the window. */
@@ -135,7 +139,7 @@ const steps: WindowSteps = ({ step, stepEach, duringFlight, find, findAll, width
       </div>
 
       <p
-        v-for="({ text, link }, i) in messages"
+        v-for="({ text, link, canCopy, logo }, i) in messages"
         :key="i"
         data-message
         class="max-w-[88%] rounded-3xl px-5 py-3 wide:max-w-[80%]"
@@ -146,7 +150,11 @@ const steps: WindowSteps = ({ step, stepEach, duringFlight, find, findAll, width
         "
       >
         {{ text }}
-        <a v-if="link" :href="link.url || undefined" class="underline hover:decoration-2">{{ link.label }}</a>
+        <a v-if="link" :href="link.url || undefined" class="group" :class="{ 'whitespace-nowrap': logo }">
+          <span class="underline group-hover:decoration-2">{{ link.label }}</span>
+          <img v-if="logo" :src="logo" alt="" class="ml-2 inline size-5 object-contain align-[-0.2em] dark:invert" />
+        </a>
+        <CopyButton v-if="link && canCopy" :text="link.label" />
       </p>
 
       <a

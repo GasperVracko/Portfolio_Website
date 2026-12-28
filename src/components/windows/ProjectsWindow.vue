@@ -112,7 +112,7 @@ const steps: WindowSteps = ({ step, stepEach, duringFlight, find, findAll, width
         <!-- The X lies on the sheet in the top right corner and rises together with it. -->
         <div data-corner class="pointer-events-none absolute inset-0">
           <CloseButton
-            class="pointer-events-auto absolute top-3 right-3 text-paper wide:top-6 wide:right-6"
+            class="pointer-events-auto absolute top-0 right-0 wide:top-0.5 wide:right-2"
             @click="close"
           />
         </div>

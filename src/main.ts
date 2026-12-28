@@ -7,9 +7,15 @@ import '@fontsource/patrick-hand/latin-ext-400.css'
 import './style.css'
 import { createApp } from 'vue'
 import App from './App.vue'
-import { i18n } from './translations'
+import { i18n, projectIds } from './translations'
 
 createApp(App).use(i18n).mount('#app')
 
 // Browsers load a font when it is first used. For the notebook that would be in the middle of its animation.
 document.fonts.load('1em "Patrick Hand"', 'aš')
+
+// The same for the screenshots, so a project sheet does not rise out of the folder without its picture.
+for (const id of projectIds) {
+  const screenshot = i18n.global.t(`projects.items.${id}.screenshot`)
+  if (screenshot) new Image().src = screenshot
+}

@@ -32,6 +32,8 @@
   --color-paper-ink: #34293B;
   --color-paper-ink-soft: #5F5467;
   --color-paper-line: #D9D1DE;
+  /* The titles in the notebook. The same in both themes, because plum is too pale on the paper of the dark one. */
+  --color-paper-title: #6E547F;
 
   --color-folder-front: #B6A2C4;
   --color-folder-back: #977FA5;

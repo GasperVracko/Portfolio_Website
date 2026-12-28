@@ -15,7 +15,7 @@ const { read } = useLanguage()
     class="relative overflow-clip bg-paper bg-[repeating-linear-gradient(transparent_0_34.5px,var(--color-paper-line)_34.5px_36px)] py-9 pr-[46px] pl-[52px] before:absolute before:inset-y-0 before:left-0 before:w-[6.1%] before:bg-plum wide:before:w-[13px]"
   >
     <section v-for="(group, i) in groups" :key="i" class="not-first:mt-9">
-      <h3 data-line class="overflow-x-clip text-[31px] leading-9">
+      <h3 data-line class="overflow-x-clip text-[28px] leading-9 text-paper-title uppercase">
         <span class="block">{{ read(group.title) }}</span>
       </h3>
       <ul>

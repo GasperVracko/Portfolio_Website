@@ -10,27 +10,16 @@
     "title": "Experience",
     "timeline": [
       {
-        "years": "[year] to [year]",
-        "place": "[School]",
-        "role": "[What you studied]"
+        "years": "2022 to 2025",
+        "place": "University of Maribor",
+        "role": "Computer Science and Information Technologies",
+        "about": "Graduated in 2025 from the Faculty of Electrical Engineering and Computer Science (FERI)."
       },
       {
-        "years": "[year] to [year]",
-        "place": "[First job]",
-        "role": "[Role]",
-        "about": "[What you worked on.]"
-      },
-      {
-        "years": "[year] to [year]",
-        "place": "[Next job]",
-        "role": "[Role]",
-        "about": "[What you worked on.]"
-      },
-      {
-        "years": "[year] to now",
+        "years": "August 2025 to now",
         "place": "Inova IT",
         "role": "Android developer",
-        "about": "[One sentence about the apps you work on.]"
+        "about": "I started as a student and have worked full time since April 2026. I work on Android apps for larger clients."
       }
     ]
   },
@@ -43,10 +32,10 @@
       "blackjack": {
         "title": "Blackjack",
         "about": "A small card game made with libGDX.",
-        "learned": "[One sentence about what you learned from it.]",
+        "learned": "I learned some Java and the basics of game development: how objects work together and how to show the player what to do. The hardest parts were the game loop and polishing the animations.",
         "tryItLink": "",
-        "codeLink": "",
-        "screenshot": ""
+        "codeLink": "https://github.com/GasperVracko/BlackJack_MiniGame",
+        "screenshot": "/blackjack.webp"
       }
     }
   },
@@ -57,15 +46,17 @@
       {
         "title": "Android",
         "lines": [
-          "[Languages you write]",
-          "[Libraries you use]",
-          "[Something you are good at]"
+          "Kotlin, Flow",
+          "Jetpack Compose",
+          "Retrofit, Hilt",
+          "Navigation, unit tests",
+          "Single Activity apps"
         ]
       },
       {
         "title": "Games",
         "lines": [
-          "libGDX"
+          "Java, libGDX"
         ]
       }
     ],
@@ -73,14 +64,18 @@
       {
         "title": "Tools",
         "lines": [
-          "[Git, Android Studio...]",
-          "[Anything else you use]"
+          "Android Studio, Gradle",
+          "Git, Charles Proxy",
+          "Jira, Confluence"
         ]
       },
       {
-        "title": "Learning",
+        "title": "Also worked with",
         "lines": [
-          "[What you are curious about]"
+          "C/C++, C#, Python",
+          "JavaScript, TypeScript",
+          "React, Vue, Node.js",
+          "MySQL, MongoDB"
         ]
       }
     ]
@@ -90,20 +85,22 @@
     "title": "Contact",
     "askReach": "How can I reach you?",
     "sayEmail": "Email is easiest:",
-    "email": "[your email]",
-    "emailLink": "",
+    "email": "gasper{'@'}vracko.dev",
+    "emailLink": "mailto:gasper{'@'}vracko.dev",
+    "sayLinkedin": "I’m on LinkedIn too:",
+    "linkedin": "Gašper Vračko",
+    "linkedinLink": "https://www.linkedin.com/in/ga%C5%A1per-vra%C4%8Dko-7877a4292/",
     "askCode": "Where can I see your code?",
     "sayGithub": "It’s on GitHub:",
-    "github": "[your GitHub]",
-    "githubLink": "",
-    "sayLinkedin": "I’m on LinkedIn too:",
-    "linkedin": "[your LinkedIn]",
-    "linkedinLink": "",
+    "github": "GasperVracko",
+    "githubLink": "https://github.com/GasperVracko",
     "send": "Write me an email"
   },
 
   "buttons": {
     "close": "Close",
+    "copyEmail": "Copy email address",
+    "copied": "Copied",
     "toDark": "Dark mode",
     "toLight": "Light mode",
     "otherLanguage": "SL",

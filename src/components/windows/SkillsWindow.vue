@@ -136,7 +136,7 @@ const steps: WindowSteps = ({ step, stepEach, find, findAll, width, height, narr
         <NotebookPage
           data-right-page
           :groups="skills.rightPage"
-          class="rounded-b-[9px] pb-[216px] wide:rounded-r-[9px] wide:rounded-bl-none wide:absolute wide:top-0 wide:left-1/2 wide:h-full wide:w-1/2"
+          class="rounded-b-[9px] pt-0 pb-[216px] wide:pt-9 wide:rounded-r-[9px] wide:rounded-bl-none wide:absolute wide:top-0 wide:left-1/2 wide:h-full wide:w-1/2"
         />
         <div
           data-pencil
