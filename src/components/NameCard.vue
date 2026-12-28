@@ -39,7 +39,7 @@ async function turn() {
           <p class="mt-2 text-[20px] leading-[1.4] text-paper-ink-soft">{{ t('home.role') }}</p>
           <p class="mt-3.5 text-[clamp(16px,3.4cqw,18px)] leading-[1.55] text-balance">{{ t('home.bio') }}</p>
         </div>
-        <div v-else class="my-auto space-y-2.5 text-[clamp(15px,3.2cqw,17px)] leading-[1.5] text-pretty">
+        <div v-else class="my-auto space-y-2.5 text-[clamp(15px,3.2cqw,17px)] leading-normal text-pretty">
           <p>{{ t('home.freeTime') }}</p>
           <p>{{ t('home.breaks') }}</p>
         </div>

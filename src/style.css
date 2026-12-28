@@ -10,6 +10,9 @@
   /* Only for the writing in the notebook. */
   --font-hand: "Patrick Hand", "Familjen Grotesk", cursive;
 
+  /* One step of p-1, w-1 and so on. Not in rem, because the text and the drawings have fixed sizes too and have to fit. */
+  --spacing: 4px;
+
   /* From here up the objects lie around the name. Below it, two by two. */
   --breakpoint-desk: 700px;
   /* From here up the windows have their full size. Below it they fill the width of the screen. */
@@ -98,6 +101,11 @@
   How links and small buttons answer to the mouse and the finger: they grow and dim a little, and shrink while pressed.
   Inside a .group they answer to the whole group. Wide buttons set a smaller --grow, small icons a larger one and a smaller --press.
 */
+:root {
+  --grow: 1.05;
+  --press: .97;
+}
+
 @utility link-effect {
   display: inline-block;
   transition: scale 200ms ease, opacity 200ms ease;
@@ -106,14 +114,14 @@
   @media (hover: hover) {
     &:hover,
     .group:hover & {
-      scale: var(--grow, 1.05);
+      scale: var(--grow);
       opacity: .7;
     }
   }
 
   &:active,
   .group:active & {
-    scale: var(--press, .97);
+    scale: var(--press);
     opacity: .7;
   }
 

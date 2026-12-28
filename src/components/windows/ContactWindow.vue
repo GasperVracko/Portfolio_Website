@@ -92,7 +92,7 @@ const steps: WindowSteps = ({ step, stepEach, duringFlight, find, findAll, width
     :label="t('contact.title')"
     :item="item"
     :steps="steps"
-    class="w-full max-w-[620px] text-[18px] wide:text-[19px]"
+    class="w-full max-w-155 text-[18px] wide:text-[19px]"
     @closed="$emit('closed')"
   >
     <BubbleDrawing data-as-on-desk only="shadow" class="absolute inset-0 h-full overflow-visible opacity-0" />
@@ -132,7 +132,7 @@ const steps: WindowSteps = ({ step, stepEach, duringFlight, find, findAll, width
       <BubbleDrawing v-if="isPlum" data-dots only="dots" class="absolute inset-0 m-auto max-w-[47%]" />
     </div>
 
-    <div data-chat class="relative flex min-h-[480px] flex-col gap-3 px-[18px] py-6 wide:min-h-[520px] wide:p-[34px]">
+    <div data-chat class="relative flex min-h-120 flex-col gap-3 px-4.5 py-6 wide:min-h-130 wide:p-8.5">
       <div class="-mt-2 mb-0.5 flex items-center justify-between">
         <h2 class="text-[26px] leading-[1.2] font-semibold">{{ t('contact.title') }}</h2>
         <CloseButton class="-mr-2" @click="close" />

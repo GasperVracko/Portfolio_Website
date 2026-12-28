@@ -57,7 +57,7 @@ const focus = () => button.value?.focus({ preventScroll: true })
   >
     <span
       ref="drawing"
-      class="block transform-[rotate(var(--tilt))] transition-transform duration-[280ms] ease-[cubic-bezier(.2,.8,.3,1)] group-hover:transform-[translateY(-12px)_rotate(0deg)] group-focus-visible:transform-[translateY(-12px)_rotate(0deg)] motion-reduce:transition-none"
+      class="block transform-[rotate(var(--tilt))] transition-transform duration-280 ease-[cubic-bezier(.2,.8,.3,1)] group-hover:transform-[translateY(-12px)_rotate(0deg)] group-focus-visible:transform-[translateY(-12px)_rotate(0deg)] motion-reduce:transition-none"
       :class="{ 'opacity-0': lifted }"
       :style="{ '--tilt': `${tilt}deg` }"
     >

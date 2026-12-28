@@ -147,7 +147,7 @@ const steps: WindowSteps = ({ step, stepEach, find, findAll, width, height, narr
         class="pointer-events-none relative z-1 origin-left backface-hidden [grid-area:1/1] wide:absolute wide:inset-y-0 wide:left-1/2 wide:w-1/2 wide:-rotate-y-180"
       >
         <!-- Larger than the page, because the drawing has room for the shadow around the notebook. -->
-        <div data-drawing class="absolute -top-[1.52%] -left-[4.05%] h-[106.6%] w-[111.5%] opacity-0 wide:opacity-100">
+        <div data-drawing class="absolute top-[-1.52%] left-[-4.05%] h-[106.6%] w-[111.5%] opacity-0 wide:opacity-100">
           <NotebookDrawing without-pencil class="over-desk h-full" />
           <NotebookDrawing without-pencil data-as-on-desk class="absolute inset-0 h-full opacity-0" />
         </div>
@@ -195,7 +195,7 @@ const steps: WindowSteps = ({ step, stepEach, find, findAll, width, height, narr
         :key="part"
         data-rings
         aria-hidden="true"
-        class="pointer-events-none absolute top-0 left-[min(6.1%,26px)] -ml-[35px] h-[round(down,100%,36px)] w-11 wide:left-1/2 wide:-ml-[22px] wide:h-[calc(round(down,100%-19px,42px)+19px)]"
+        class="pointer-events-none absolute top-0 left-[min(6.1%,26px)] -ml-8.75 h-[round(down,100%,36px)] w-11 wide:left-1/2 wide:-ml-5.5 wide:h-[calc(round(down,100%-19px,42px)+19px)]"
         :class="part === 'front' ? 'z-2' : 'wide:hidden'"
         :style="part === 'back' && { zIndex: -pages.length - 1 }"
         stroke-width="3.5"

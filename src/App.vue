@@ -23,7 +23,7 @@ async function onClosed() {
   <div class="relative min-h-svh overflow-hidden bg-page font-sans text-ink antialiased">
     <main
       :inert="open !== null"
-      class="relative mx-auto min-h-svh max-w-[1440px] px-[clamp(20px,5vw,72px)] pt-3 desk:pt-[clamp(24px,4.4vw,64px)] pb-10 desk:min-h-[max(100svh,700px)] wide:min-h-[max(100svh,660px)]"
+      class="relative mx-auto min-h-svh max-w-360 px-[clamp(20px,5vw,72px)] pt-3 desk:pt-[clamp(24px,4.4vw,64px)] pb-10 desk:min-h-[max(100svh,700px)] wide:min-h-[max(100svh,660px)]"
     >
       <header>
         <div
@@ -35,7 +35,7 @@ async function onClosed() {
         <NameCard class="desk:absolute desk:top-[49%] desk:left-1/2 desk:w-[clamp(330px,37vw,533px)] desk:-translate-1/2 wide:top-[43%]" />
       </header>
 
-      <div class="mx-auto grid max-w-[430px] grid-cols-2 items-end gap-5 pt-5 desk:block desk:max-w-none">
+      <div class="mx-auto grid max-w-107.5 grid-cols-2 items-end gap-5 pt-5 desk:block desk:max-w-none">
         <DeskObject
           v-for="thing in things"
           :key="thing.name"

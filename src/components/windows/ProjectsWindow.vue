@@ -75,12 +75,12 @@ const steps: WindowSteps = ({ step, stepEach, duringFlight, find, findAll, width
     :item="item"
     :steps="steps"
     class="w-full text-paper-ink"
-    :class="sideBySide ? 'max-w-[960px]' : 'max-w-[740px]'"
+    :class="sideBySide ? 'max-w-240' : 'max-w-185'"
     @closed="$emit('closed')"
   >
     <h2 class="sr-only">{{ t('projects.title') }}</h2>
 
-    <div data-anchor class="absolute inset-x-0 top-[70px] bottom-0 wide:top-24">
+    <div data-anchor class="absolute inset-x-0 top-17.5 bottom-0 wide:top-24">
       <FolderDrawing data-as-on-desk only-shadow class="absolute inset-0 h-full overflow-visible opacity-0" />
       <!-- One pixel higher than the tab, so there is no gap above the back. -->
       <svg
@@ -102,11 +102,11 @@ const steps: WindowSteps = ({ step, stepEach, duringFlight, find, findAll, width
     </div>
 
     <!-- Hides what is still below the folder: the sheets before they rise and the rest of the front. -->
-    <div class="relative overflow-clip rounded-b-[14px] pb-[72px]">
+    <div class="relative overflow-clip rounded-b-[14px] pb-18">
       <div
         data-sheets
         class="relative mx-3.5 grid gap-3 wide:gap-5"
-        :class="sideBySide ? 'wide:mx-8 wide:grid-cols-2' : 'wide:mx-[38px]'"
+        :class="sideBySide ? 'wide:mx-8 wide:grid-cols-2' : 'wide:mx-9.5'"
       >
         <ProjectSheet v-for="id in projectIds" :key="id" :project-id="id" :half-width="sideBySide" />
         <!-- The X lies on the sheet in the top right corner and rises together with it. -->
@@ -118,8 +118,8 @@ const steps: WindowSteps = ({ step, stepEach, duringFlight, find, findAll, width
         </div>
       </div>
 
-      <div data-front class="pointer-events-none absolute inset-x-0 -bottom-[330px] h-[400px] rounded-[14px] bg-folder-front">
-        <div data-mark class="absolute top-2.5 left-1/2 -ml-[25px]">
+      <div data-front class="pointer-events-none absolute inset-x-0 -bottom-82.5 h-100 rounded-[14px] bg-folder-front">
+        <div data-mark class="absolute top-2.5 left-1/2 -ml-6.25">
           <svg
             data-mark-shape
             aria-hidden="true"
