@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gašper Vračko, Android developer</title>
+    <meta name="description" content="I build Android apps at Inova IT. Outside of work I make small games, like Blackjack, and I enjoy trying out other kinds of software too." />
+    <script>
+      // Set the theme and language before anything is drawn, so the page does not flash.
+      // A saved choice wins, otherwise follow the visitor's system and browser.
+      (function () {
+        var saved = {}
+        try {
+          saved = { theme: localStorage.getItem('theme'), lang: localStorage.getItem('lang') }
+        } catch (e) {}
+        var dark = saved.theme ? saved.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
+        var lang = saved.lang || (/^sl\b/i.test(navigator.language) ? 'sl' : 'en')
+        document.documentElement.classList.toggle('dark', dark)
+        document.documentElement.lang = lang === 'sl' ? 'sl' : 'en'
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
