@@ -1,0 +1,107 @@
+{
+  "home": {
+    "pageTitle": "Gašper Vračko, Android razvijalec",
+    "name": "Gašper Vračko",
+    "role": "Android razvijalec",
+    "bio": "V podjetju Inova IT razvijam aplikacije za Android. V prostem času delam manjše igre, na primer Blackjack, rad pa preizkusim tudi druge vrste programiranja."
+  },
+
+  "work": {
+    "title": "Delo",
+    "jobs": [
+      {
+        "years": "[leto] do [leto]",
+        "company": "[Prva služba]",
+        "role": "[Vloga]",
+        "about": "[Kaj si delal.]"
+      },
+      {
+        "years": "[leto] do [leto]",
+        "company": "[Naslednja služba]",
+        "role": "[Vloga]",
+        "about": "[Kaj si delal.]"
+      },
+      {
+        "years": "[leto] do danes",
+        "company": "Inova IT",
+        "role": "Android razvijalec",
+        "about": "[En stavek o aplikacijah, ki jih razvijaš.]"
+      }
+    ]
+  },
+
+  "projects": {
+    "title": "Projekti",
+    "tryIt": "Preizkusi",
+    "code": "Poglej kodo",
+    "items": {
+      "blackjack": {
+        "title": "Blackjack",
+        "about": "Manjša igra s kartami, narejena z libGDX.",
+        "learned": "[En stavek o tem, kaj si se ob njej naučil.]",
+        "tryItLink": "",
+        "codeLink": "",
+        "screenshot": ""
+      }
+    }
+  },
+
+  "skills": {
+    "title": "Znanja",
+    "leftPage": [
+      {
+        "title": "Android",
+        "lines": [
+          "[Jeziki, v katerih pišeš]",
+          "[Knjižnice, ki jih uporabljaš]",
+          "[Nekaj, kar ti gre dobro]"
+        ]
+      },
+      {
+        "title": "Igre",
+        "lines": [
+          "libGDX"
+        ]
+      }
+    ],
+    "rightPage": [
+      {
+        "title": "Orodja",
+        "lines": [
+          "[Git, Android Studio...]",
+          "[Kar še uporabljaš]"
+        ]
+      },
+      {
+        "title": "Učim se",
+        "lines": [
+          "[Kaj te zanima]"
+        ]
+      }
+    ]
+  },
+
+  "contact": {
+    "title": "Kontakt",
+    "askReach": "Kako te dosežem?",
+    "sayEmail": "Najlažje po e-pošti:",
+    "email": "[tvoj e-naslov]",
+    "emailLink": "",
+    "askCode": "Kje lahko vidim tvojo kodo?",
+    "sayGithub": "Na GitHubu:",
+    "github": "[tvoj GitHub]",
+    "githubLink": "",
+    "sayLinkedin": "Sem tudi na LinkedInu:",
+    "linkedin": "[tvoj LinkedIn]",
+    "linkedinLink": "",
+    "send": "Pošlji mi e-pošto"
+  },
+
+  "buttons": {
+    "close": "Zapri",
+    "toDark": "Temni način",
+    "toLight": "Svetli način",
+    "otherLanguage": "EN",
+    "toOtherLanguage": "Switch to English"
+  }
+}

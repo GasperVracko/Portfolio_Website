@@ -1,18 +1,17 @@
 <script setup lang="ts">
 import { useLanguage } from '../composables/useLanguage'
-import { labels } from '../content'
 
-const { t, otherLang, switchLanguage } = useLanguage()
+const { t, otherLanguage, switchLanguage } = useLanguage()
 </script>
 
 <template>
   <button
     class="h-11 w-12 text-[17px] leading-none font-semibold"
-    :lang="otherLang"
-    :aria-label="t(labels.toOtherLang)"
-    :title="t(labels.toOtherLang)"
+    :lang="otherLanguage"
+    :aria-label="t('buttons.toOtherLanguage')"
+    :title="t('buttons.toOtherLanguage')"
     @click="switchLanguage"
   >
-    {{ t(labels.otherLang) }}
+    {{ t('buttons.otherLanguage') }}
   </button>
 </template>

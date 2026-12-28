@@ -2,93 +2,99 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* The colours of both themes. The drawings use these names directly. */
-:root {
-  color-scheme: light;
-
-  --bg: #E7E2EB;
-  --ink: #34293B;
-  --soft: #5F5467;
-  --card: #FAF8FB;
-  --line: #C8BFCE;
-  --app: #F0EBF3;
-  --veil: rgba(52, 41, 59, .42);
-  --shadow: #D2CAD7;
-
-  --blue: #6E547F; /* the main plum */
-  --onblue: #FFFFFF;
-  --gold: #D9A441;
-  --sred: #B5584A;
-
-  /* paper: project sheets and the notebook */
-  --sheet: #FCFDFD;
-  --sink: #34293B;
-  --ssoft: #5F5467;
-  --srule: #D9D1DE;
-
-  /* folder */
-  --fold: #B6A2C4;
-  --foldb: #977FA5;
-  --foldp: #FCFDFD;
-  --foldi: #34293B;
-
-  /* phone */
-  --pbody: #34293B;
-  --pscr: #6E547F;
-  --pt1: #DACEE1;
-  --pt2: #957EA4;
-}
-
-.dark {
-  color-scheme: dark;
-
-  --bg: #3B2B45;
-  --ink: #F0EAF4;
-  --soft: #C5B7CE;
-  --card: #4B3758;
-  --line: #654E73;
-  --app: #2F2138;
-  --veil: rgba(20, 11, 25, .62);
-  --shadow: #2C1E35;
-
-  --blue: #9E7FB2;
-  --onblue: #1F1426;
-  --gold: #E3C27E;
-  --sred: #B5584A;
-
-  --sheet: #E5DFE9;
-  --sink: #3B2B45;
-  --ssoft: #5D4B69;
-  --srule: #C8B9D2;
-
-  --fold: #B69BC7;
-  --foldb: #9072A2;
-  --foldp: #F4EFF8;
-  --foldi: #3B2B45;
-
-  --pbody: #1F1426;
-  --pscr: #795B8C;
-  --pt1: #DECEE8;
-  --pt2: #A588B7;
-}
-
-@theme inline {
-  --color-bg: var(--bg);
-  --color-ink: var(--ink);
-  --color-soft: var(--soft);
-
+/* Static, because the drawings and useWindowAnimation.ts read these names directly. */
+@theme static {
   --font-sans: "Familjen Grotesk", sans-serif;
-}
 
-@theme {
   /* From here up the objects lie around the name. Below it, two by two. */
   --breakpoint-desk: 821px;
+  /* From here up the windows have their full size. Below it they fill the width of the screen. */
+  --breakpoint-wide: 901px;
+
+  --color-page: #E7E2EB;
+  --color-ink: #34293B;
+  --color-ink-soft: #5F5467;
+  --color-line: #C8BFCE;
+  --color-window: #F0EBF3;
+  --color-message: #FAF8FB;
+  --color-veil: rgba(52, 41, 59, .42);
+  --color-shadow: #D2CAD7;
+
+  --color-plum: #6E547F;
+  --color-on-plum: #FFFFFF;
+  --color-yellow: #D9A441;
+  --color-red: #B5584A;
+
+  /* Paper: project sheets and the notebook. */
+  --color-paper: #FCFDFD;
+  --color-paper-ink: #34293B;
+  --color-paper-ink-soft: #5F5467;
+  --color-paper-line: #D9D1DE;
+
+  --color-folder-front: #B6A2C4;
+  --color-folder-back: #977FA5;
+  --color-folder-paper: #FCFDFD;
+  --color-folder-mark: #34293B;
+
+  --color-phone-body: #34293B;
+  --color-phone-screen: #6E547F;
+  --color-phone-light: #DACEE1;
+  --color-phone-medium: #957EA4;
+}
+
+/* Only the colours that differ from the light theme. */
+.dark {
+  --color-page: #3B2B45;
+  --color-ink: #F0EAF4;
+  --color-ink-soft: #C5B7CE;
+  --color-line: #654E73;
+  --color-window: #2F2138;
+  --color-message: #4B3758;
+  --color-veil: rgba(20, 11, 25, .62);
+  --color-shadow: #2C1E35;
+
+  --color-plum: #9E7FB2;
+  --color-on-plum: #1F1426;
+  --color-yellow: #E3C27E;
+
+  --color-paper: #E5DFE9;
+  --color-paper-ink: #3B2B45;
+  --color-paper-ink-soft: #5D4B69;
+  --color-paper-line: #C8B9D2;
+
+  --color-folder-front: #B69BC7;
+  --color-folder-back: #9072A2;
+  --color-folder-paper: #F4EFF8;
+  --color-folder-mark: #3B2B45;
+
+  --color-phone-body: #1F1426;
+  --color-phone-screen: #795B8C;
+  --color-phone-light: #DECEE8;
+  --color-phone-medium: #A588B7;
+}
+
+/* On top of the dimmed desk the shadows and the phone need other colours. */
+.over-desk {
+  --color-shadow: rgba(36, 27, 41, .32);
+}
+
+.dark .over-desk {
+  --color-shadow: rgba(12, 7, 16, .5);
+  --color-phone-body: #614671;
 }
 
 @layer base {
+  html {
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
   body {
-    background: var(--bg);
-    color: var(--ink);
+    background: var(--color-page);
+    color: var(--color-ink);
   }
 
   button {
@@ -97,7 +103,7 @@
 
   a:focus-visible,
   button:focus-visible {
-    outline: 2px solid var(--ink);
+    outline: 2px solid var(--color-ink);
     outline-offset: 4px;
   }
 }

@@ -1,0 +1,107 @@
+{
+  "home": {
+    "pageTitle": "Gašper Vračko, Android developer",
+    "name": "Gašper Vračko",
+    "role": "Android developer",
+    "bio": "I build Android apps at Inova IT. Outside of work I make small games, like Blackjack, and I enjoy trying out other kinds of software too."
+  },
+
+  "work": {
+    "title": "Work",
+    "jobs": [
+      {
+        "years": "[year] to [year]",
+        "company": "[First job]",
+        "role": "[Role]",
+        "about": "[What you worked on.]"
+      },
+      {
+        "years": "[year] to [year]",
+        "company": "[Next job]",
+        "role": "[Role]",
+        "about": "[What you worked on.]"
+      },
+      {
+        "years": "[year] to now",
+        "company": "Inova IT",
+        "role": "Android developer",
+        "about": "[One sentence about the apps you work on.]"
+      }
+    ]
+  },
+
+  "projects": {
+    "title": "Projects",
+    "tryIt": "Try it",
+    "code": "See the code",
+    "items": {
+      "blackjack": {
+        "title": "Blackjack",
+        "about": "A small card game made with libGDX.",
+        "learned": "[One sentence about what you learned from it.]",
+        "tryItLink": "",
+        "codeLink": "",
+        "screenshot": ""
+      }
+    }
+  },
+
+  "skills": {
+    "title": "Skills",
+    "leftPage": [
+      {
+        "title": "Android",
+        "lines": [
+          "[Languages you write]",
+          "[Libraries you use]",
+          "[Something you are good at]"
+        ]
+      },
+      {
+        "title": "Games",
+        "lines": [
+          "libGDX"
+        ]
+      }
+    ],
+    "rightPage": [
+      {
+        "title": "Tools",
+        "lines": [
+          "[Git, Android Studio...]",
+          "[Anything else you use]"
+        ]
+      },
+      {
+        "title": "Learning",
+        "lines": [
+          "[What you are curious about]"
+        ]
+      }
+    ]
+  },
+
+  "contact": {
+    "title": "Contact",
+    "askReach": "How can I reach you?",
+    "sayEmail": "Email is easiest:",
+    "email": "[your email]",
+    "emailLink": "",
+    "askCode": "Where can I see your code?",
+    "sayGithub": "It’s on GitHub:",
+    "github": "[your GitHub]",
+    "githubLink": "",
+    "sayLinkedin": "I’m on LinkedIn too:",
+    "linkedin": "[your LinkedIn]",
+    "linkedinLink": "",
+    "send": "Write me an email"
+  },
+
+  "buttons": {
+    "close": "Close",
+    "toDark": "Dark mode",
+    "toLight": "Light mode",
+    "otherLanguage": "SL",
+    "toOtherLanguage": "Preklopi v slovenščino"
+  }
+}

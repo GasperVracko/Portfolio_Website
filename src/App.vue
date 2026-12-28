@@ -1,20 +1,31 @@
 <script setup lang="ts">
-import DeskObject from './components/DeskObject.vue'
+import { nextTick, shallowRef } from 'vue'
+import DeskObject, { type DeskItem } from './components/DeskObject.vue'
 import LanguageSwitch from './components/LanguageSwitch.vue'
 import ThemeSwitch from './components/ThemeSwitch.vue'
-import BubbleDrawing from './components/drawings/BubbleDrawing.vue'
-import FolderDrawing from './components/drawings/FolderDrawing.vue'
-import NotebookDrawing from './components/drawings/NotebookDrawing.vue'
-import PhoneDrawing from './components/drawings/PhoneDrawing.vue'
 import { useLanguage } from './composables/useLanguage'
-import { labels, person } from './content'
+import { things, type Thing } from './desk'
 
 const { t } = useLanguage()
+const open = shallowRef<{ thing: Thing; item: DeskItem } | null>(null)
+
+function onOpen(thing: Thing, item: DeskItem) {
+  if (thing.window) open.value = { thing, item }
+}
+
+async function onClosed() {
+  const item = open.value?.item
+  open.value = null
+  // The desk can take the focus again once it is no longer inert.
+  await nextTick()
+  item?.focus()
+}
 </script>
 
 <template>
-  <div class="relative min-h-svh overflow-hidden bg-bg font-sans text-ink antialiased">
+  <div class="relative min-h-svh overflow-hidden bg-page font-sans text-ink antialiased">
     <main
+      :inert="open !== null"
       class="relative mx-auto min-h-svh max-w-[1440px] px-[clamp(20px,5vw,72px)] pt-[clamp(24px,4.4vw,64px)] pb-10 desk:min-h-[max(100svh,600px)]"
     >
       <header class="relative desk:static">
@@ -24,11 +35,11 @@ const { t } = useLanguage()
           <h1
             class="text-[clamp(28px,10vw,36px)] leading-[1.05] font-semibold tracking-[-0.015em] desk:flex desk:justify-center desk:text-[clamp(48px,5.2vw,76px)] desk:whitespace-nowrap"
           >
-            {{ t(person.name) }}
+            {{ t('home.name') }}
           </h1>
-          <p class="mt-2.5 text-[20px] leading-[1.4] text-soft">{{ t(person.role) }}</p>
+          <p class="mt-2.5 text-[20px] leading-[1.4] text-ink-soft">{{ t('home.role') }}</p>
           <p class="mt-3.5 text-[17px] leading-[1.55] desk:mt-5 desk:text-[18px] desk:text-balance">
-            {{ t(person.bio) }}
+            {{ t('home.bio') }}
           </p>
         </div>
 
@@ -40,21 +51,22 @@ const { t } = useLanguage()
         </div>
       </header>
 
-      <!-- On a wide screen each object has its own place. The vh part keeps them apart in low windows. -->
       <div class="grid grid-cols-2 items-end gap-5 pt-5 desk:block desk:p-0">
-        <DeskObject :label="t(labels.work)" :tilt="-7" class="desk:top-[5%] desk:left-[8%] desk:w-[min(13.5%,24vh)]">
-          <PhoneDrawing class="mx-auto max-desk:w-[88%]" />
-        </DeskObject>
-        <DeskObject :label="t(labels.projects)" :tilt="4" class="desk:bottom-[5%] desk:left-[15%] desk:w-[min(20%,35.5vh)]">
-          <FolderDrawing />
-        </DeskObject>
-        <DeskObject :label="t(labels.skills)" :tilt="5" class="desk:top-[5%] desk:right-[8%] desk:w-[min(16%,28.5vh)]">
-          <NotebookDrawing />
-        </DeskObject>
-        <DeskObject :label="t(labels.contact)" :tilt="-4" class="desk:right-[16%] desk:bottom-[6%] desk:w-[min(17%,30vh)]">
-          <BubbleDrawing />
+        <DeskObject
+          v-for="thing in things"
+          :key="thing.name"
+          :label="t(`${thing.name}.title`)"
+          :tilt="thing.tilt"
+          :body="thing.body"
+          :lifted="open?.thing === thing"
+          :class="thing.place"
+          @open="onOpen(thing, $event)"
+        >
+          <component :is="thing.drawing" :class="thing.drawingClass" />
         </DeskObject>
       </div>
     </main>
+
+    <component :is="open.thing.window" v-if="open" :item="open.item" @closed="onClosed" />
   </div>
 </template>

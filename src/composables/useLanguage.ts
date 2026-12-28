@@ -1,27 +1,21 @@
-import { computed, ref, watchEffect } from 'vue'
-import { person, type Lang, type Text } from '../content'
+import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
+import type { Language, TextKey } from '../translations'
 import { remember } from './storage'
 
-// index.html has already picked the language for this visit.
-const lang = ref<Lang>(document.documentElement.lang === 'sl' ? 'sl' : 'en')
-const otherLang = computed<Lang>(() => (lang.value === 'en' ? 'sl' : 'en'))
-
-/** The text in the current language. */
-function t(text: Text) {
-  return typeof text === 'string' ? text : text[lang.value]
-}
-
-function switchLanguage() {
-  lang.value = otherLang.value
-  remember('lang', lang.value)
-}
-
-watchEffect(() => {
-  document.documentElement.lang = lang.value
-  document.title = `${t(person.name)}, ${t(person.role)}`
-  document.querySelector('meta[name="description"]')?.setAttribute('content', t(person.bio))
-})
-
 export function useLanguage() {
-  return { lang, otherLang, t, switchLanguage }
+  const { t, locale } = useI18n()
+  const otherLanguage = computed<Language>(() => (locale.value === 'en' ? 'sl' : 'en'))
+
+  function switchLanguage() {
+    locale.value = otherLanguage.value
+    remember('lang', locale.value)
+  }
+
+  return {
+    // vue-i18n accepts any key. This way a wrong one stops the build.
+    t: t as (key: TextKey) => string,
+    otherLanguage,
+    switchLanguage,
+  }
 }

@@ -5,5 +5,6 @@ import '@fontsource/familjen-grotesk/latin-ext-600.css'
 import './style.css'
 import { createApp } from 'vue'
 import App from './App.vue'
+import { i18n } from './translations'
 
-createApp(App).mount('#app')
+createApp(App).use(i18n).mount('#app')
