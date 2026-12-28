@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// The phone. Its screen turns into the list of jobs.
+// The phone. Its screen turns into the timeline of schools and jobs.
 import { computed } from 'vue'
 import { useLanguage } from '../../composables/useLanguage'
 import type { WindowSteps } from '../../composables/useWindowAnimation'
@@ -12,7 +12,7 @@ defineProps<{ item: DeskItem }>()
 defineEmits<{ closed: [] }>()
 
 const { t, section, read } = useLanguage()
-const jobs = computed(() => section('work').jobs)
+const timeline = computed(() => section('work').timeline)
 
 const SCREEN_LIGHTS_UP = { at: 400, duration: 220 }
 const LINE_APPEARS = { at: 470, duration: 320, gap: 80 }
@@ -35,27 +35,28 @@ const steps: WindowSteps = ({ step, stepEach, find, findAll }) => {
   >
     <!-- Wider than the window, because the drawing has room for the shadow around the phone. -->
     <div class="absolute -top-[17.2px] -left-[17.2px] w-[357.5px]">
-      <PhoneDrawing />
+      <PhoneDrawing class="over-desk" />
+      <PhoneDrawing data-as-on-desk class="absolute inset-0 opacity-0" />
     </div>
 
-    <div data-screen class="absolute inset-3.5 overflow-auto rounded-[36px] bg-window px-6 pt-[58px] pb-5">
-      <div class="absolute top-[18px] left-1/2 -ml-[7px] size-3.5 rounded-full bg-phone-body"></div>
+    <div data-screen class="absolute inset-3.5 overflow-auto rounded-[36px] bg-window px-6 pt-[58px] pb-4">
+      <div class="over-desk absolute top-[18px] left-1/2 -ml-[7px] size-3.5 rounded-full bg-phone-body"></div>
       <h2 data-line class="text-[30px] leading-[1.1] font-semibold">{{ t('work.title') }}</h2>
       <ol class="mt-[22px]">
         <li
-          v-for="(job, i) in jobs"
+          v-for="(entry, i) in timeline"
           :key="i"
           data-line
-          class="relative pb-6 pl-[26px] not-last:after:absolute not-last:after:top-[19px] not-last:after:-bottom-[3px] not-last:after:left-[5px] not-last:after:w-0.5 not-last:after:bg-line"
+          class="relative pl-[26px] not-last:pb-6 not-last:after:absolute not-last:after:top-[19px] not-last:after:-bottom-[3px] not-last:after:left-[5px] not-last:after:w-0.5 not-last:after:bg-line"
         >
           <span
             class="absolute top-[5px] left-0 size-3 rounded-full border-2"
-            :class="i === jobs.length - 1 ? 'border-yellow bg-yellow' : 'border-ink-soft'"
+            :class="i === timeline.length - 1 ? 'border-yellow bg-yellow' : 'border-ink-soft'"
           ></span>
-          <div class="text-[15px] text-ink-soft">{{ read(job.years) }}</div>
-          <h3 class="text-[20px] leading-tight font-semibold">{{ read(job.company) }}</h3>
-          <div>{{ read(job.role) }}</div>
-          <p class="mt-[5px] text-[15px] text-ink-soft">{{ read(job.about) }}</p>
+          <div class="text-[15px] text-ink-soft">{{ read(entry.years) }}</div>
+          <h3 class="text-[20px] leading-tight font-semibold">{{ read(entry.place) }}</h3>
+          <div>{{ read(entry.role) }}</div>
+          <p v-if="entry.about" class="mt-[5px] text-[15px] text-ink-soft">{{ read(entry.about) }}</p>
         </li>
       </ol>
     </div>

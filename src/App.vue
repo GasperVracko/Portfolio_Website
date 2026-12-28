@@ -29,7 +29,7 @@ async function onClosed() {
           class="desk:absolute desk:top-[49%] desk:left-1/2 desk:w-[clamp(360px,32vw,470px)] desk:-translate-1/2 desk:text-center"
         >
           <h1
-            class="text-[clamp(28px,10vw,36px)] leading-[1.05] font-semibold tracking-[-0.015em] desk:flex desk:justify-center desk:text-[clamp(48px,5.2vw,76px)] desk:whitespace-nowrap"
+            class="text-[clamp(26px,12vw-10px,36px)] leading-[1.05] font-semibold tracking-[-0.015em] desk:flex desk:justify-center desk:text-[clamp(48px,5.2vw,76px)] desk:whitespace-nowrap"
           >
             {{ t('home.name') }}
           </h1>
@@ -47,7 +47,7 @@ async function onClosed() {
         </div>
       </header>
 
-      <div class="grid grid-cols-2 items-end gap-5 pt-5 desk:block desk:p-0">
+      <div class="mx-auto grid max-w-[430px] grid-cols-2 items-end gap-5 pt-5 desk:block desk:max-w-none">
         <DeskObject
           v-for="thing in things"
           :key="thing.name"

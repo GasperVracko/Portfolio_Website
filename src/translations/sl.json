@@ -7,23 +7,28 @@
   },
 
   "work": {
-    "title": "Delo",
-    "jobs": [
+    "title": "Izkušnje",
+    "timeline": [
       {
         "years": "[leto] do [leto]",
-        "company": "[Prva služba]",
+        "place": "[Šola]",
+        "role": "[Smer študija]"
+      },
+      {
+        "years": "[leto] do [leto]",
+        "place": "[Prva služba]",
         "role": "[Vloga]",
         "about": "[Kaj si delal.]"
       },
       {
         "years": "[leto] do [leto]",
-        "company": "[Naslednja služba]",
+        "place": "[Naslednja služba]",
         "role": "[Vloga]",
         "about": "[Kaj si delal.]"
       },
       {
         "years": "[leto] do danes",
-        "company": "Inova IT",
+        "place": "Inova IT",
         "role": "Android razvijalec",
         "about": "[En stavek o aplikacijah, ki jih razvijaš.]"
       }

@@ -9,7 +9,7 @@
   --font-hand: "Patrick Hand", "Familjen Grotesk", cursive;
 
   /* From here up the objects lie around the name. Below it, two by two. */
-  --breakpoint-desk: 821px;
+  --breakpoint-desk: 700px;
   /* From here up the windows have their full size. Below it they fill the width of the screen. */
   --breakpoint-wide: 901px;
 
@@ -42,6 +42,9 @@
   --color-phone-screen: #6E547F;
   --color-phone-light: #DACEE1;
   --color-phone-medium: #957EA4;
+
+  /* The holes in the notebook, where the page shows through. */
+  --color-hole: var(--color-page);
 }
 
 /* Only the colours that differ from the light theme. */
@@ -75,14 +78,16 @@
   --color-phone-medium: #A588B7;
 }
 
-/* On top of the dimmed desk the shadows and the phone need other colours. */
+/* For drawings on top of the dimmed desk. The shadows, the phone and the holes in the notebook need other colours there. */
 .over-desk {
+  --color-hole: #9C94A1;
   --color-shadow: rgba(36, 27, 41, .32);
 }
 
 .dark .over-desk {
   --color-shadow: rgba(12, 7, 16, .5);
   --color-phone-body: #614671;
+  --color-hole: #23172A;
 }
 
 @layer base {

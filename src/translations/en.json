@@ -7,23 +7,28 @@
   },
 
   "work": {
-    "title": "Work",
-    "jobs": [
+    "title": "Experience",
+    "timeline": [
       {
         "years": "[year] to [year]",
-        "company": "[First job]",
+        "place": "[School]",
+        "role": "[What you studied]"
+      },
+      {
+        "years": "[year] to [year]",
+        "place": "[First job]",
         "role": "[Role]",
         "about": "[What you worked on.]"
       },
       {
         "years": "[year] to [year]",
-        "company": "[Next job]",
+        "place": "[Next job]",
         "role": "[Role]",
         "about": "[What you worked on.]"
       },
       {
         "years": "[year] to now",
-        "company": "Inova IT",
+        "place": "Inova IT",
         "role": "Android developer",
         "about": "[One sentence about the apps you work on.]"
       }

@@ -17,7 +17,7 @@ export interface Thing {
   body: Body
   /** How it lies on the desk, in degrees. */
   tilt: number
-  /** Its place on a wide screen. The vh part keeps the objects apart in low browser windows. */
+  /** Its place on a wide screen. The vh part keeps the objects apart in low browser windows, the px part readable on tablets. */
   place: string
   /** What it turns into. */
   window: Component
@@ -30,7 +30,7 @@ export const things: Thing[] = [
     drawingClass: 'mx-auto max-desk:w-[88%]',
     body: phoneBody,
     tilt: -7,
-    place: 'desk:top-[5%] desk:left-[8%] desk:w-[min(13.5%,24vh)]',
+    place: 'desk:top-[5%] desk:left-[8%] desk:w-[clamp(110px,13.5%,24vh)]',
     window: WorkWindow,
   },
   {
@@ -38,7 +38,7 @@ export const things: Thing[] = [
     drawing: FolderDrawing,
     body: folderBody,
     tilt: 4,
-    place: 'desk:bottom-[5%] desk:left-[15%] desk:w-[min(20%,35.5vh)]',
+    place: 'desk:bottom-[5%] desk:left-[15%] desk:w-[clamp(150px,20%,35.5vh)]',
     window: ProjectsWindow,
   },
   {
@@ -46,7 +46,7 @@ export const things: Thing[] = [
     drawing: NotebookDrawing,
     body: notebookBody,
     tilt: 5,
-    place: 'desk:top-[5%] desk:right-[8%] desk:w-[min(16%,28.5vh)]',
+    place: 'desk:top-[5%] desk:right-[8%] desk:w-[clamp(128px,16%,28.5vh)]',
     window: SkillsWindow,
   },
   {
@@ -54,7 +54,7 @@ export const things: Thing[] = [
     drawing: BubbleDrawing,
     body: bubbleBody,
     tilt: -4,
-    place: 'desk:right-[16%] desk:bottom-[6%] desk:w-[min(17%,30vh)]',
+    place: 'desk:right-[16%] desk:bottom-[6%] desk:w-[clamp(130px,17%,30vh)]',
     window: ContactWindow,
   },
 ]

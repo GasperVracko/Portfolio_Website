@@ -10,3 +10,6 @@ import App from './App.vue'
 import { i18n } from './translations'
 
 createApp(App).use(i18n).mount('#app')
+
+// Browsers load a font when it is first used. For the notebook that would be in the middle of its animation.
+document.fonts.load('1em "Patrick Hand"', 'aš')

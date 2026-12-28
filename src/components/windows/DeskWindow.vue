@@ -53,13 +53,14 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div role="dialog" aria-modal="true" :aria-label="label" class="over-desk fixed inset-0 z-2 font-sans text-ink antialiased">
+  <div role="dialog" aria-modal="true" :aria-label="label" class="fixed inset-0 z-2 font-sans text-ink antialiased">
     <div ref="veil" aria-hidden="true" class="absolute inset-0 bg-veil"></div>
     <div
-      class="absolute inset-0 flex overflow-auto px-3.5 py-5 text-[17px] leading-[1.45] wide:p-6"
+      class="absolute inset-0 flex overflow-x-hidden overflow-y-auto px-3.5 py-5 text-[17px] leading-[1.45] wide:p-6"
       @click.self="close"
     >
-      <div ref="windowElement" v-bind="$attrs" class="relative m-auto flex-none">
+      <!-- will-change: without it the browser draws the window again at every size it has on the way, and that lags on phones. -->
+      <div ref="windowElement" v-bind="$attrs" class="relative m-auto flex-none will-change-transform">
         <slot :close="close" />
       </div>
     </div>
