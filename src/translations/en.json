@@ -3,23 +3,26 @@
     "pageTitle": "Gašper Vračko, Android developer",
     "name": "Gašper Vračko",
     "role": "Android developer",
-    "bio": "I build Android apps at Inova IT. Outside of work I make small games, like Blackjack, and I enjoy trying out other kinds of software too."
+    "bio": "I build Android apps at Inova IT, and I enjoy making things that people use.",
+    "freeTime": "I spend my free time learning game development and setting up my own Linux server. My first goal is to run my own cloud on it.",
+    "breaks": "When I want to take my mind off programming, I go to the gym or play games such as chess, Captain of Industry and Hearts of Iron. I also like to watch a series or some anime."
   },
 
   "work": {
     "title": "Experience",
     "timeline": [
       {
+        "years": "August 2025 to now",
+        "place": "Inova IT",
+        "placeLink": "https://inova.si/",
+        "role": "Android developer",
+        "about": "I started as a student and have worked full time since April 2026. I work on Android apps for larger clients."
+      },
+      {
         "years": "2022 to 2025",
         "place": "University of Maribor",
         "role": "Computer Science and Information Technologies",
         "about": "Graduated in 2025 from the Faculty of Electrical Engineering and Computer Science (FERI)."
-      },
-      {
-        "years": "August 2025 to now",
-        "place": "Inova IT",
-        "role": "Android developer",
-        "about": "I started as a student and have worked full time since April 2026. I work on Android apps for larger clients."
       }
     ]
   },
@@ -31,8 +34,8 @@
     "items": {
       "blackjack": {
         "title": "Blackjack",
-        "about": "A small card game made with libGDX.",
-        "learned": "I learned some Java and the basics of game development: how objects work together and how to show the player what to do. The hardest parts were the game loop and polishing the animations.",
+        "about": "A blackjack game for the desktop, written in Java with libGDX.",
+        "details": "Bet your chips, play against the dealer and try to get on the leaderboard. You can also double or split your hand. Building it taught me how different parts of a game work together and how to design it so players quickly find their way around.",
         "tryItLink": "",
         "codeLink": "https://github.com/GasperVracko/BlackJack_MiniGame",
         "screenshot": "/blackjack.webp"
@@ -42,7 +45,7 @@
 
   "skills": {
     "title": "Skills",
-    "leftPage": [
+    "groups": [
       {
         "title": "Android",
         "lines": [
@@ -58,9 +61,7 @@
         "lines": [
           "Java, libGDX"
         ]
-      }
-    ],
-    "rightPage": [
+      },
       {
         "title": "Tools",
         "lines": [
@@ -98,6 +99,9 @@
   },
 
   "buttons": {
+    "turnCard": "Flip me",
+    "nextPage": "Next page",
+    "previousPage": "Previous page",
     "close": "Close",
     "copyEmail": "Copy email address",
     "copied": "Copied",

@@ -1,6 +1,8 @@
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
+/* After a click browsers show the focus as soon as any key is pressed, even Shift alone. Here only Tab does, see main.ts. */
+@custom-variant focus-visible (&:focus-visible:not([data-pointer] *));
 
 /* Static, because the drawings and useWindowAnimation.ts read these names directly. */
 @theme static {
@@ -32,7 +34,7 @@
   --color-paper-ink: #34293B;
   --color-paper-ink-soft: #5F5467;
   --color-paper-line: #D9D1DE;
-  /* The titles in the notebook. The same in both themes, because plum is too pale on the paper of the dark one. */
+  /* The titles in the notebook and the button on the name card. The same in both themes, because plum is too pale on the paper of the dark one. */
   --color-paper-title: #6E547F;
 
   --color-folder-front: #B6A2C4;
@@ -80,16 +82,44 @@
   --color-phone-medium: #A588B7;
 }
 
-/* For drawings on top of the dimmed desk. The shadows, the phone and the holes in the notebook need other colours there. */
+/* For drawings on top of the dimmed desk. The phone and the holes in the notebook need other colours there, and the shadows are as dark as the dimmed ones around them. */
 .over-desk {
   --color-hole: #9C94A1;
-  --color-shadow: rgba(36, 27, 41, .32);
+  --color-shadow: rgba(36, 27, 41, .1);
 }
 
 .dark .over-desk {
-  --color-shadow: rgba(12, 7, 16, .5);
+  --color-shadow: rgba(12, 7, 16, .25);
   --color-phone-body: #614671;
   --color-hole: #23172A;
+}
+
+/*
+  How links and small buttons answer to the mouse and the finger: they grow and dim a little, and shrink while pressed.
+  Inside a .group they answer to the whole group. Wide buttons set a smaller --grow, small icons a larger one and a smaller --press.
+*/
+@utility link-effect {
+  display: inline-block;
+  transition: scale 200ms ease, opacity 200ms ease;
+
+  /* Not on touch screens, where the effect would stay after a tap. */
+  @media (hover: hover) {
+    &:hover,
+    .group:hover & {
+      scale: var(--grow, 1.05);
+      opacity: .7;
+    }
+  }
+
+  &:active,
+  .group:active & {
+    scale: var(--press, .97);
+    opacity: .7;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    scale: none !important;
+  }
 }
 
 @layer base {
@@ -115,9 +145,13 @@
     text-underline-offset: 5px;
   }
 
-  a:focus-visible,
-  button:focus-visible {
-    outline: 2px solid var(--color-ink);
-    outline-offset: 4px;
+  a,
+  button {
+    outline: none;
+
+    @variant focus-visible {
+      outline: 2px solid var(--color-ink);
+      outline-offset: 4px;
+    }
   }
 }

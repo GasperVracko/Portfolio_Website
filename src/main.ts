@@ -11,6 +11,11 @@ import { i18n, projectIds } from './translations'
 
 createApp(App).use(i18n).mount('#app')
 
+// Whether the visitor uses a mouse or finger, or moves around with Tab. The frame around the focused button follows this.
+const page = document.documentElement
+window.addEventListener('pointerdown', () => page.toggleAttribute('data-pointer', true), true)
+window.addEventListener('keydown', (e) => e.key === 'Tab' && page.removeAttribute('data-pointer'), true)
+
 // Browsers load a font when it is first used. For the notebook that would be in the middle of its animation.
 document.fonts.load('1em "Patrick Hand"', 'aš')
 

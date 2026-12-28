@@ -6,6 +6,9 @@ defineProps<{
   /** Draws just the shadow, for the window that the folder turns into. It then fills any shape. */
   onlyShadow?: boolean
 }>()
+
+/** The back with its tab and the front together. */
+const OUTLINE = 'M14 33.6Q14 22 25.6 22H113.3L136.6 56.8H294.4Q306 56.8 306 68.4V242.4Q306 254 294.4 254H25.6Q14 254 14 242.4Z'
 </script>
 
 <template>
@@ -15,7 +18,7 @@ defineProps<{
     :preserveAspectRatio="onlyShadow ? 'none' : undefined"
     class="block w-full"
   >
-    <path d="M24 34H130L152 66H316V264H24Z" fill="var(--color-shadow)"/>
+    <path :d="OUTLINE" transform="translate(10 10)" fill="var(--color-shadow)"/>
     <template v-if="!onlyShadow">
       <path d="M14 33.6Q14 22 25.6 22H113.3L136.6 56.8H294.4Q306 56.8 306 68.4V161.2H14Z" fill="var(--color-folder-back)"/>
       <rect x="28.6" y="69.0" width="262.8" height="92.8" rx="4.6" fill="var(--color-folder-paper)"/>

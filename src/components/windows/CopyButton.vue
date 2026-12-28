@@ -30,7 +30,7 @@ async function copy() {
   <!-- The button is larger than the icon, so it is easy to hit on a phone. The negative margins keep the message small. -->
   <span>
     <button
-      class="-my-3 -mr-3 -ml-2 inline-flex size-11 items-center justify-center rounded-full align-middle focus-visible:-outline-offset-6"
+      class="link-effect -my-3 -mr-3 -ml-1 inline-flex size-11 items-center justify-center rounded-full align-middle focus-visible:-outline-offset-6"
       :aria-label="t('buttons.copyEmail')"
       :title="t('buttons.copyEmail')"
       @click="copy"

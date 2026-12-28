@@ -6,7 +6,7 @@ const { t, otherLanguage, switchLanguage } = useLanguage()
 
 <template>
   <button
-    class="h-11 w-12 text-[17px] leading-none font-semibold"
+    class="link-effect h-11 w-12 text-[17px] leading-none font-semibold"
     :lang="otherLanguage"
     :aria-label="t('buttons.toOtherLanguage')"
     :title="t('buttons.toOtherLanguage')"

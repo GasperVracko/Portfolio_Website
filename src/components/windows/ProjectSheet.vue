@@ -4,6 +4,7 @@ import { computed, type Component } from 'vue'
 import { useLanguage } from '../../composables/useLanguage'
 import type { ProjectId, Texts } from '../../translations'
 import BlackjackDrawing from '../drawings/BlackjackDrawing.vue'
+import OutsideLink from './OutsideLink.vue'
 
 const props = defineProps<{
   projectId: ProjectId
@@ -40,10 +41,10 @@ const links = computed(() =>
       <div class="min-w-0">
         <h3 class="text-[30px] leading-[1.15] font-semibold">{{ text('title') }}</h3>
         <p class="mt-1.5 text-[18px]">{{ text('about') }}</p>
-        <p class="mt-2 text-paper-ink-soft">{{ text('learned') }}</p>
+        <p class="mt-2 text-paper-ink-soft">{{ text('details') }}</p>
       </div>
       <p class="mt-4 flex flex-none gap-6 font-semibold" :class="halfWidth ? 'wide:mt-[18px]' : 'wide:mt-[9px]'">
-        <a v-for="{ label, url } in links" :key="label" :href="url" class="underline">{{ label }}</a>
+        <OutsideLink v-for="link in links" :key="link.label" v-bind="link" />
       </p>
     </div>
   </article>

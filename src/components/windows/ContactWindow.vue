@@ -150,20 +150,21 @@ const steps: WindowSteps = ({ step, stepEach, duringFlight, find, findAll, width
         "
       >
         {{ text }}
-        <a v-if="link" :href="link.url || undefined" class="group" :class="{ 'whitespace-nowrap': logo }">
-          <span class="underline group-hover:decoration-2">{{ link.label }}</span>
+        <a v-if="link" :href="link.url || undefined" class="link-effect origin-left [--grow:1.03]" :class="{ 'whitespace-nowrap': logo }">
+          <span class="underline">{{ link.label }}</span>
           <img v-if="logo" :src="logo" alt="" class="ml-2 inline size-5 object-contain align-[-0.2em] dark:invert" />
         </a>
         <CopyButton v-if="link && canCopy" :text="link.label" />
       </p>
 
-      <a
-        data-message
-        :href="t('contact.emailLink') || undefined"
-        class="mt-auto flex min-h-14 items-center justify-center rounded-[28px] bg-ink font-semibold text-page"
-      >
-        {{ t('contact.send') }}
-      </a>
+      <div data-message class="mt-auto">
+        <a
+          :href="t('contact.emailLink') || undefined"
+          class="link-effect flex min-h-14 items-center justify-center rounded-[28px] bg-ink font-semibold text-page [--grow:1.02]"
+        >
+          {{ t('contact.send') }}
+        </a>
+      </div>
     </div>
   </DeskWindow>
 </template>

@@ -3,23 +3,26 @@
     "pageTitle": "Gašper Vračko, Android razvijalec",
     "name": "Gašper Vračko",
     "role": "Android razvijalec",
-    "bio": "V podjetju Inova IT razvijam aplikacije za Android. V prostem času delam manjše igre, na primer Blackjack, rad pa preizkusim tudi druge vrste programiranja."
+    "bio": "V podjetju Inova IT razvijam Android aplikacije in rad delam stvari, ki jih ljudje uporabljajo.",
+    "freeTime": "Prosti čas preživljam z učenjem razvoja iger in vzpostavljanjem svojega strežnika z Linuxom. Moj prvi cilj je na njem postaviti lasten oblak.",
+    "breaks": "Ko želim možgane odklopiti od programiranja, obiščem fitnes ali igram igre, kot so šah, Captain of Industry in Hearts of Iron. Rad pogledam tudi kakšno serijo ali anime."
   },
 
   "work": {
     "title": "Izkušnje",
     "timeline": [
       {
+        "years": "avgust 2025 do danes",
+        "place": "Inova IT",
+        "placeLink": "https://inova.si/",
+        "role": "Android razvijalec",
+        "about": "Začel sem kot študent, od aprila 2026 sem redno zaposlen. Razvijam Android aplikacije za večje naročnike."
+      },
+      {
         "years": "2022 do 2025",
         "place": "Univerza v Mariboru",
         "role": "Računalništvo in informacijske tehnologije",
         "about": "Diplomiral leta 2025 na Fakulteti za elektrotehniko, računalništvo in informatiko (FERI)."
-      },
-      {
-        "years": "avgust 2025 do danes",
-        "place": "Inova IT",
-        "role": "Android razvijalec",
-        "about": "Začel sem kot študent, od aprila 2026 sem redno zaposlen. Razvijam Android aplikacije za večje naročnike."
       }
     ]
   },
@@ -31,8 +34,8 @@
     "items": {
       "blackjack": {
         "title": "Blackjack",
-        "about": "Manjša igra s kartami, narejena z libGDX.",
-        "learned": "Naučil sem se nekaj Jave in osnov razvoja iger: kako objekti delujejo skupaj in kako igralcu jasno pokazati, kaj mora narediti. Najtežja sta bila glavna zanka igre in piljenje animacij.",
+        "about": "Igra blackjack za računalnik, napisana v Javi z libGDX.",
+        "details": "Staviš žetone, igraš proti delivcu in se poskušaš uvrstiti na lestvico. Stavo lahko tudi podvojiš ali razdeliš roko. Ob izdelavi sem se naučil, kako različni deli igre delujejo skupaj in kako igro oblikovati, da se igralec v njej hitro znajde.",
         "tryItLink": "",
         "codeLink": "https://github.com/GasperVracko/BlackJack_MiniGame",
         "screenshot": "/blackjack.webp"
@@ -42,7 +45,7 @@
 
   "skills": {
     "title": "Veščine",
-    "leftPage": [
+    "groups": [
       {
         "title": "Android",
         "lines": [
@@ -58,9 +61,7 @@
         "lines": [
           "Java, libGDX"
         ]
-      }
-    ],
-    "rightPage": [
+      },
       {
         "title": "Orodja",
         "lines": [
@@ -70,7 +71,7 @@
         ]
       },
       {
-        "title": "Uporabljal tudi",
+        "title": "Uporabljal sem tudi",
         "lines": [
           "C/C++, C#, Python",
           "JavaScript, TypeScript",
@@ -98,6 +99,9 @@
   },
 
   "buttons": {
+    "turnCard": "Obrni me",
+    "nextPage": "Naslednja stran",
+    "previousPage": "Prejšnja stran",
     "close": "Zapri",
     "copyEmail": "Kopiraj e-naslov",
     "copied": "Kopirano",

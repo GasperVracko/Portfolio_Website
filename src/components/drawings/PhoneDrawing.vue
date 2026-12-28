@@ -1,8 +1,6 @@
 <template>
   <svg aria-hidden="true" viewBox="0 0 250 470" class="block w-full">
-    <g fill="var(--color-shadow)">
-      <rect x="26" y="26" width="214" height="434" rx="34"/>
-    </g>
+    <rect x="23" y="23" width="214" height="434" rx="34" fill="var(--color-shadow)" />
     <rect x="12" y="12" width="214" height="434" rx="34" fill="var(--color-phone-body)" />
     <rect x="8" y="120" width="6" height="54" rx="2" fill="var(--color-phone-body)" />
     <rect x="22" y="22" width="194" height="414" rx="25" fill="var(--color-phone-screen)" />

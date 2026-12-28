@@ -7,6 +7,7 @@ import type { DeskItem } from '../DeskObject.vue'
 import PhoneDrawing from '../drawings/PhoneDrawing.vue'
 import CloseButton from './CloseButton.vue'
 import DeskWindow from './DeskWindow.vue'
+import OutsideLink from './OutsideLink.vue'
 
 defineProps<{ item: DeskItem }>()
 defineEmits<{ closed: [] }>()
@@ -39,10 +40,19 @@ const steps: WindowSteps = ({ step, stepEach, find, findAll }) => {
       <PhoneDrawing data-as-on-desk class="absolute inset-0 opacity-0" />
     </div>
 
-    <div data-screen class="absolute inset-3.5 overflow-auto rounded-[36px] bg-window px-6 pt-[58px] pb-4">
+    <!-- Only the list scrolls, so the title and the X stay in view. It fades out under the title and at the bottom of the screen. -->
+    <div
+      data-screen
+      class="absolute inset-3.5 flex flex-col overflow-hidden rounded-[36px] bg-window pt-[58px] after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-6 after:bg-linear-to-t after:from-window after:to-transparent"
+    >
       <div class="over-desk absolute top-[18px] left-1/2 -ml-[7px] size-3.5 rounded-full bg-phone-body"></div>
-      <h2 data-line class="text-[30px] leading-[1.1] font-semibold">{{ t('work.title') }}</h2>
-      <ol class="mt-[22px]">
+      <h2
+        data-line
+        class="relative z-1 px-6 text-[30px] leading-[1.1] font-semibold after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:h-[22px] after:bg-linear-to-b after:from-window after:from-30% after:to-transparent"
+      >
+        {{ t('work.title') }}
+      </h2>
+      <ol class="min-h-0 flex-1 overflow-y-auto px-6 pt-[22px] pb-6">
         <li
           v-for="(entry, i) in timeline"
           :key="i"
@@ -51,10 +61,13 @@ const steps: WindowSteps = ({ step, stepEach, find, findAll }) => {
         >
           <span
             class="absolute top-[5px] left-0 size-3 rounded-full border-2"
-            :class="i === timeline.length - 1 ? 'border-yellow bg-yellow' : 'border-ink-soft'"
+            :class="i === 0 ? 'border-yellow bg-yellow' : 'border-ink-soft'"
           ></span>
           <div class="text-[15px] text-ink-soft">{{ read(entry.years) }}</div>
-          <h3 class="text-[20px] leading-tight font-semibold">{{ read(entry.place) }}</h3>
+          <h3 class="text-[20px] leading-tight font-semibold">
+            <OutsideLink v-if="entry.placeLink" :label="read(entry.place)" :url="read(entry.placeLink)" class="origin-left" />
+            <template v-else>{{ read(entry.place) }}</template>
+          </h3>
           <div>{{ read(entry.role) }}</div>
           <p v-if="entry.about" class="mt-[5px] text-[15px] text-ink-soft">{{ read(entry.about) }}</p>
         </li>

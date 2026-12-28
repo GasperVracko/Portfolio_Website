@@ -2,6 +2,7 @@
 import { nextTick, shallowRef } from 'vue'
 import DeskObject, { type DeskItem } from './components/DeskObject.vue'
 import LanguageSwitch from './components/LanguageSwitch.vue'
+import NameCard from './components/NameCard.vue'
 import ThemeSwitch from './components/ThemeSwitch.vue'
 import { useLanguage } from './composables/useLanguage'
 import { things, type Thing } from './desk'
@@ -22,29 +23,16 @@ async function onClosed() {
   <div class="relative min-h-svh overflow-hidden bg-page font-sans text-ink antialiased">
     <main
       :inert="open !== null"
-      class="relative mx-auto min-h-svh max-w-[1440px] px-[clamp(20px,5vw,72px)] pt-[clamp(24px,4.4vw,64px)] pb-10 desk:min-h-[max(100svh,600px)]"
+      class="relative mx-auto min-h-svh max-w-[1440px] px-[clamp(20px,5vw,72px)] pt-3 desk:pt-[clamp(24px,4.4vw,64px)] pb-10 desk:min-h-[max(100svh,700px)] wide:min-h-[max(100svh,660px)]"
     >
-      <header class="relative desk:static">
+      <header>
         <div
-          class="desk:absolute desk:top-[49%] desk:left-1/2 desk:w-[clamp(360px,32vw,470px)] desk:-translate-1/2 desk:text-center"
-        >
-          <h1
-            class="text-[clamp(26px,12vw-10px,36px)] leading-[1.05] font-semibold tracking-[-0.015em] desk:flex desk:justify-center desk:text-[clamp(48px,5.2vw,76px)] desk:whitespace-nowrap"
-          >
-            {{ t('home.name') }}
-          </h1>
-          <p class="mt-2.5 text-[20px] leading-[1.4] text-ink-soft">{{ t('home.role') }}</p>
-          <p class="mt-3.5 text-[17px] leading-[1.55] desk:mt-5 desk:text-[18px] desk:text-balance">
-            {{ t('home.bio') }}
-          </p>
-        </div>
-
-        <div
-          class="absolute -top-1.5 -right-2.5 flex flex-row-reverse desk:top-[clamp(10px,1.6vw,22px)] desk:right-[clamp(10px,1.6vw,24px)] desk:flex-col"
+          class="-mt-1.5 -mr-2.5 flex flex-row-reverse desk:absolute desk:top-[clamp(10px,1.6vw,22px)] desk:right-[clamp(10px,1.6vw,24px)] desk:m-0 desk:flex-col"
         >
           <ThemeSwitch />
           <LanguageSwitch />
         </div>
+        <NameCard class="desk:absolute desk:top-[49%] desk:left-1/2 desk:w-[clamp(330px,37vw,533px)] desk:-translate-1/2 wide:top-[43%]" />
       </header>
 
       <div class="mx-auto grid max-w-[430px] grid-cols-2 items-end gap-5 pt-5 desk:block desk:max-w-none">

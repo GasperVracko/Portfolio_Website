@@ -7,7 +7,7 @@ import type { DeskItem } from '../DeskObject.vue'
 
 defineOptions({ inheritAttrs: false })
 const props = defineProps<{ label: string; item: DeskItem; steps: WindowSteps }>()
-const emit = defineEmits<{ closed: [] }>()
+const emit = defineEmits<{ closing: []; closed: [] }>()
 defineSlots<{ default(props: { close: () => void }): unknown }>()
 
 const windowElement = useTemplateRef('windowElement')
@@ -18,6 +18,7 @@ let leaving = false
 async function close() {
   if (leaving) return
   leaving = true
+  emit('closing')
   await playBackwards(windowElement.value!, props.item.place())
   emit('closed')
 }
@@ -30,7 +31,8 @@ function onKey(e: KeyboardEvent) {
   }
   if (e.key !== 'Tab') return
   // Keep the focus inside the window.
-  const stops = Array.from(windowElement.value!.querySelectorAll<HTMLElement>('button, a[href]'))
+  const all = Array.from(windowElement.value!.querySelectorAll<HTMLElement>('button, a[href]'))
+  const stops = all.filter((el) => el.offsetParent && !el.closest('[inert]'))
   const at = stops.indexOf(document.activeElement as HTMLElement)
   const next = e.shiftKey ? at - 1 : at + 1
   if (at === -1 || next < 0 || next >= stops.length) {

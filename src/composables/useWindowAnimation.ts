@@ -62,9 +62,10 @@ const IN_THE_MIDDLE: Keyframe = { transform: 'translate(0px,0px) rotate(0deg) sc
 
 const wantsLessMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
-function isNarrow() {
+/** Matches when the windows are at their full size and do not fill the width of the screen. */
+export function wideScreen() {
   const wide = getComputedStyle(document.documentElement).getPropertyValue('--breakpoint-wide')
-  return !matchMedia(`(min-width: ${wide})`).matches
+  return matchMedia(`(min-width: ${wide})`)
 }
 
 const landingPart = (windowElement: HTMLElement) => (windowElement.querySelector('[data-anchor]') ?? windowElement).getBoundingClientRect()
@@ -106,7 +107,7 @@ export function useWindowAnimation() {
     add(veil, { opacity: 0 }, { opacity: 1 }, VEIL)
     add(find('[data-as-on-desk]'), { opacity: 1 }, { opacity: 0 }, VEIL)
     step(find('[data-close]'), { opacity: 0 }, { opacity: 1 }, CLOSE_BUTTON)
-    windowSteps({ step, stepEach, duringFlight, find, findAll, width, height, narrow: isNarrow() })
+    windowSteps({ step, stepEach, duringFlight, find, findAll, width, height, narrow: !wideScreen().matches })
 
     // All parts end at the same moment, so they stay in step when played backwards.
     const end = Math.max(...steps.map(({ timing }) => timing.at + timing.duration))
