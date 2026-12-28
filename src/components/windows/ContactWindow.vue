@@ -150,7 +150,14 @@ const steps: WindowSteps = ({ step, stepEach, duringFlight, find, findAll, width
         "
       >
         {{ text }}
-        <a v-if="link" :href="link.url || undefined" class="link-effect origin-left [--grow:1.03]" :class="{ 'whitespace-nowrap': logo }">
+        <!-- Only the links with a logo lead to a website. The email opens the mail app, and a new tab would stay empty. -->
+        <a
+          v-if="link"
+          :href="link.url || undefined"
+          :target="logo && '_blank'"
+          class="link-effect origin-left [--grow:1.03]"
+          :class="{ 'whitespace-nowrap': logo }"
+        >
           <span class="underline">{{ link.label }}</span>
           <img v-if="logo" :src="logo" alt="" class="ml-2 inline size-5 object-contain align-[-0.2em] dark:invert" />
         </a>
