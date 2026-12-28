@@ -31,11 +31,10 @@ const MARK_MIDDLE = 35
 const MARK_VIEW = 120
 
 const FRONT_SLIDES = { at: 400, duration: 460 }
-const SHEET_RISES = { at: 430, duration: 620 }
-const NEXT_SHEET_AFTER = 110
+const SHEET_RISES = { at: 430, duration: 620, gap: 110 }
 const STRIP_GOES = { at: 700, duration: 60 }
 
-const steps: WindowSteps = ({ step, find, findAll, width, height, narrow }) => {
+const steps: WindowSteps = ({ step, stepEach, find, findAll, width, height, narrow }) => {
   // At first the folder looks like on the desk: the front covers it, with the mark large in the middle.
   const frontHeight = height * FRONT_COVERS
   const frontUp = Math.max(0, Math.round(frontHeight - FRONT_LEFT_OVER))
@@ -45,10 +44,10 @@ const steps: WindowSteps = ({ step, find, findAll, width, height, narrow }) => {
   step(find('[data-front]'), { transform: `translateY(-${frontUp}px)` }, atRest, FRONT_SLIDES)
   step(find('[data-mark]'), { transform: `translateY(${markDown}px) scale(${markScale})` }, atRest, FRONT_SLIDES)
 
-  const rise = (el: Element | null, order: number) =>
-    step(el, { transform: 'translateY(112%)' }, atRest, { ...SHEET_RISES, at: SHEET_RISES.at + order * NEXT_SHEET_AFTER })
-  findAll('[data-sheet]').forEach(rise)
-  rise(find('[data-corner]'), sideBySide && !narrow ? 1 : 0)
+  const inTheFolder = { transform: 'translateY(112%)' }
+  const cornerWaits = sideBySide && !narrow ? SHEET_RISES.gap : 0
+  stepEach(findAll('[data-sheet]'), inTheFolder, atRest, SHEET_RISES)
+  step(find('[data-corner]'), inTheFolder, atRest, { ...SHEET_RISES, at: SHEET_RISES.at + cornerWaits })
 
   // The strip of paper from the drawing, until the real sheet takes over.
   step(find('[data-strip]'), { opacity: 1 }, { opacity: 0 }, STRIP_GOES)

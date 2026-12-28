@@ -6,6 +6,7 @@ import FolderDrawing from './components/drawings/FolderDrawing.vue'
 import NotebookDrawing from './components/drawings/NotebookDrawing.vue'
 import PhoneDrawing from './components/drawings/PhoneDrawing.vue'
 import ProjectsWindow from './components/windows/ProjectsWindow.vue'
+import WorkWindow from './components/windows/WorkWindow.vue'
 
 export interface Thing {
   name: 'work' | 'projects' | 'skills' | 'contact'
@@ -28,6 +29,7 @@ export const things: Thing[] = [
     body: phoneBody,
     tilt: -7,
     place: 'desk:top-[5%] desk:left-[8%] desk:w-[min(13.5%,24vh)]',
+    window: WorkWindow,
   },
   {
     name: 'projects',

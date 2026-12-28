@@ -24,6 +24,8 @@ export type AddStep = (el: Element | null, from: Keyframe, to: Keyframe, timing:
 
 export interface AnimationTools {
   step: AddStep
+  /** The same movement for several elements, one after the other. The gap is the time between them. */
+  stepEach: (els: Element[], from: Keyframe, to: Keyframe, timing: Timing & { gap: number }) => void
   find: (selector: string) => Element | null
   findAll: (selector: string) => Element[]
   /** Size of the part of the window that lands exactly on the object. */
@@ -80,6 +82,8 @@ export function useWindowAnimation() {
       if (el) steps.push({ el, frames: [first, last], timing })
     }
     const step: AddStep = (el, first, last, timing) => add(el, first, last, { ...timing, at: timing.at + LANDING_DELAY })
+    const stepEach: AnimationTools['stepEach'] = (els, first, last, { gap, ...timing }) =>
+      els.forEach((el, i) => step(el, first, last, { ...timing, at: timing.at + i * gap }))
     const find = (selector: string) => windowElement.querySelector(selector)
     const findAll = (selector: string) => Array.from(windowElement.querySelectorAll(selector))
     const { width, height } = landingPart(windowElement)
@@ -87,7 +91,7 @@ export function useWindowAnimation() {
     add(windowElement, onTheDesk(windowElement, from), IN_THE_MIDDLE, FLIGHT)
     add(veil, { opacity: 0 }, { opacity: 1 }, VEIL)
     step(find('[data-close]'), { opacity: 0 }, { opacity: 1 }, CLOSE_BUTTON)
-    windowSteps({ step, find, findAll, width, height, narrow: isNarrow() })
+    windowSteps({ step, stepEach, find, findAll, width, height, narrow: isNarrow() })
 
     // All parts end at the same moment, so they stay in step when played backwards.
     const end = Math.max(...steps.map(({ timing }) => timing.at + timing.duration))
